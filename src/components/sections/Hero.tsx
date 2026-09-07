@@ -5,7 +5,11 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play, Sparkles, TrendingUp, Award } from "lucide-react";
 
-export function Hero() {
+interface HeroProps {
+  onConsultationClick: () => void;
+}
+
+export function Hero({ onConsultationClick }: HeroProps) {
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
     if (contactSection) {
@@ -64,7 +68,7 @@ export function Hero() {
           >
             <Button 
               size="lg" 
-              onClick={scrollToContact}
+              onClick={onConsultationClick}
               className="bg-neon-blue text-background hover:bg-neon-blue/90 text-lg px-8 py-6 cursor-pointer"
             >
               Получить консультацию

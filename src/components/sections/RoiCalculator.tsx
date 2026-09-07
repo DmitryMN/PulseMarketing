@@ -8,6 +8,10 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+interface RoiCalculatorProps {
+  onConsultationClick: () => void;
+}
+
 const calculatorSchema = z.object({
   monthlyBudget: z.number().min(10000).max(1000000).default(100000),
   averageCheck: z.number().min(500).max(100000).default(5000),
@@ -15,7 +19,7 @@ const calculatorSchema = z.object({
 
 type CalculatorFormValues = z.infer<typeof calculatorSchema>;
 
-export function RoiCalculator() {
+export function RoiCalculator({ onConsultationClick }: RoiCalculatorProps) {
   const [estimatedRevenue, setEstimatedRevenue] = useState(0);
   const [estimatedProfit, setEstimatedProfit] = useState(0);
 
@@ -219,12 +223,7 @@ export function RoiCalculator() {
             </div>
             
 <Button className="w-full bg-gradient-to-r from-neon-blue to-neon-purple text-white hover:opacity-90 cursor-pointer"
-    onClick={() => {
-        const contactSection = document.getElementById("contact");
-          if (contactSection) {
-            contactSection.scrollIntoView({ behavior: "smooth" });
-          }
-        }} >
+    onClick={onConsultationClick} >
             Получить точный расчет
           </Button>
           </div>

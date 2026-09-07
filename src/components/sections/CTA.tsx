@@ -5,7 +5,11 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, PhoneCall } from "lucide-react";
 
-export function CTA() {
+interface CTAProps {
+  onConsultationClick: () => void;
+}
+
+export function CTA({ onConsultationClick }: CTAProps) {
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
     if (contactSection) {
@@ -35,7 +39,7 @@ export function CTA() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg"
-              onClick={scrollToContact}
+              onClick={onConsultationClick}
               className="bg-gradient-to-r from-neon-blue to-neon-purple text-white hover:opacity-90 text-lg px-12 py-6 cursor-pointer"
             >
               <PhoneCall className="mr-2 h-5 w-5" />
