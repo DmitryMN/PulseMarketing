@@ -44,7 +44,7 @@ export async function createLead(
   formData: LeadFormData
 ): Promise<LeadActionResult> {
   // 1. Rate Limiting
-  const headersList = headers();
+  const headersList = await headers();
   const forwardedFor = headersList.get("x-forwarded-for");
   const ip = forwardedFor?.split(",")[0] ?? "unknown";
 

@@ -13,8 +13,8 @@ interface RoiCalculatorProps {
 }
 
 const calculatorSchema = z.object({
-  monthlyBudget: z.number().min(10000).max(1000000).default(100000),
-  averageCheck: z.number().min(500).max(100000).default(5000),
+  monthlyBudget: z.number().min(10000).max(1000000),
+  averageCheck: z.number().min(500).max(100000),
 });
 
 type CalculatorFormValues = z.infer<typeof calculatorSchema>;
@@ -24,7 +24,6 @@ export function RoiCalculator({ onConsultationClick }: RoiCalculatorProps) {
   const [estimatedProfit, setEstimatedProfit] = useState(0);
 
   const {
-    register,
     setValue,
     watch,
     formState: { errors },
@@ -64,12 +63,16 @@ export function RoiCalculator({ onConsultationClick }: RoiCalculatorProps) {
   };
 
   const handleBudgetChange = (value: number) => {
-    const safeValue = isNaN(value) ? 100000 : Math.min(Math.max(value, 10000), 1000000);
+    const safeValue = isNaN(value)
+      ? 100000
+      : Math.min(Math.max(value, 10000), 1000000);
     setValue("monthlyBudget", safeValue, { shouldValidate: true });
   };
 
   const handleCheckChange = (value: number) => {
-    const safeValue = isNaN(value) ? 5000 : Math.min(Math.max(value, 500), 100000);
+    const safeValue = isNaN(value)
+      ? 5000
+      : Math.min(Math.max(value, 500), 100000);
     setValue("averageCheck", safeValue, { shouldValidate: true });
   };
 
@@ -121,7 +124,9 @@ export function RoiCalculator({ onConsultationClick }: RoiCalculatorProps) {
                 max={1000000}
               />
               {errors.monthlyBudget && (
-                <p className="text-red-500 text-sm">{errors.monthlyBudget.message}</p>
+                <p className="text-red-500 text-sm">
+                  {errors.monthlyBudget.message}
+                </p>
               )}
             </div>
 
@@ -152,7 +157,9 @@ export function RoiCalculator({ onConsultationClick }: RoiCalculatorProps) {
                 max={100000}
               />
               {errors.averageCheck && (
-                <p className="text-red-500 text-sm">{errors.averageCheck.message}</p>
+                <p className="text-red-500 text-sm">
+                  {errors.averageCheck.message}
+                </p>
               )}
             </div>
           </div>
@@ -221,11 +228,13 @@ export function RoiCalculator({ onConsultationClick }: RoiCalculatorProps) {
                 </p>
               </div>
             </div>
-            
-<Button className="w-full bg-gradient-to-r from-neon-blue to-neon-purple text-white hover:opacity-90 cursor-pointer"
-    onClick={onConsultationClick} >
-            Получить точный расчет
-          </Button>
+
+            <Button
+              className="w-full bg-gradient-to-r from-neon-blue to-neon-purple text-white hover:opacity-90 cursor-pointer"
+              onClick={onConsultationClick}
+            >
+              Получить точный расчет
+            </Button>
           </div>
         </div>
       </div>
