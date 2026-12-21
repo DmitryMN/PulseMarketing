@@ -1,242 +1,227 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { Calculator, Citrus, TrendingUp } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { formatCurrency } from "@/lib/utils";
 
 interface RoiCalculatorProps {
   onConsultationClick: () => void;
 }
 
-const calculatorSchema = z.object({
-  monthlyBudget: z.number().min(10000).max(1000000),
-  averageCheck: z.number().min(500).max(100000),
-});
+const BUDGET_MIN = 10_000;
+const BUDGET_MAX = 1_000_000;
+const BUDGET_STEP = 5_000;
+const CHECK_MIN = 500;
+const CHECK_MAX = 100_000;
+const CHECK_STEP = 500;
 
-type CalculatorFormValues = z.infer<typeof calculatorSchema>;
+function clamp(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), max);
+}
+
+function sanitizeDigits(value: string) {
+  return value.replace(/\D/g, "").slice(0, 9);
+}
 
 export function RoiCalculator({ onConsultationClick }: RoiCalculatorProps) {
-  const [estimatedRevenue, setEstimatedRevenue] = useState(0);
-  const [estimatedProfit, setEstimatedProfit] = useState(0);
+  const [budgetInput, setBudgetInput] = useState(String(100_000));
+  const [checkInput, setCheckInput] = useState(String(5_000));
 
-  const {
-    setValue,
-    watch,
-    formState: { errors },
-  } = useForm<CalculatorFormValues>({
-    resolver: zodResolver(calculatorSchema),
-    defaultValues: {
-      monthlyBudget: 100000,
-      averageCheck: 5000,
-    },
-    mode: "onChange",
-  });
+  const monthlyBudget = clamp(
+    Number(budgetInput) || BUDGET_MIN,
+    BUDGET_MIN,
+    BUDGET_MAX
+  );
+  const averageCheck = clamp(
+    Number(checkInput) || CHECK_MIN,
+    CHECK_MIN,
+    CHECK_MAX
+  );
 
-  const monthlyBudget = watch("monthlyBudget") || 100000;
-  const averageCheck = watch("averageCheck") || 5000;
-
-  const calculateResults = useCallback(() => {
+  const results = useMemo(() => {
     const leadsGenerated = (monthlyBudget / 1000) * 2.5;
     const conversionRate = 0.15;
     const grossRevenue = leadsGenerated * conversionRate * averageCheck;
     const agencyFee = monthlyBudget * 0.2;
     const profit = grossRevenue - monthlyBudget - agencyFee;
+    const roi =
+      profit > 0 ? Math.round((profit / (monthlyBudget * 1.2)) * 100) : 0;
+    const paybackDays =
+      profit > 0 ? Math.ceil((monthlyBudget * 1.2) / (profit / 30)) : null;
 
-    setEstimatedRevenue(Math.round(grossRevenue));
-    setEstimatedProfit(Math.round(profit));
+    return {
+      revenue: Math.round(grossRevenue),
+      profit: Math.round(profit),
+      roi,
+      paybackDays,
+    };
   }, [monthlyBudget, averageCheck]);
 
-  useEffect(() => {
-    calculateResults();
-  }, [calculateResults]);
-
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat("ru-RU", {
-      style: "currency",
-      currency: "RUB",
-      maximumFractionDigits: 0,
-    }).format(value);
-  };
-
-  const handleBudgetChange = (value: number) => {
-    const safeValue = isNaN(value)
-      ? 100000
-      : Math.min(Math.max(value, 10000), 1000000);
-    setValue("monthlyBudget", safeValue, { shouldValidate: true });
-  };
-
-  const handleCheckChange = (value: number) => {
-    const safeValue = isNaN(value)
-      ? 5000
-      : Math.min(Math.max(value, 500), 100000);
-    setValue("averageCheck", safeValue, { shouldValidate: true });
-  };
-
   return (
-    <section className="py-24 bg-background/50">
-      <div className="container mx-auto px-4">
+    <section className="relative overflow-hidden bg-muted/50 py-24">
+      <div className="citrus-dots pointer-events-none absolute inset-0 opacity-40" />
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="mb-12 text-center"
         >
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+          <span className="inline-flex items-center gap-2 rounded-full border border-leaf-200 bg-leaf-50 px-4 py-1.5 text-sm font-medium text-leaf-700">
+            <Calculator className="h-4 w-4 text-lemon-500" />
+            Калькулятор окупаемости
+          </span>
+          <h2 className="mt-4 text-balance text-3xl font-bold tracking-tight text-foreground md:text-5xl">
             Рассчитайте ваш{" "}
-            <span className="gradient-text">возврат инвестиций</span>
+            <span className="lemon-text">возврат инвестиций</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Передвиньте ползунки, чтобы увидеть, как маркетинг может увеличить вашу прибыль
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Передвиньте ползунки, чтобы увидеть, как маркетинг может увеличить
+            вашу прибыль
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <div className="bg-card/50 border border-border/50 rounded-lg p-6 space-y-8">
+        <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2">
+          <div className="space-y-8 rounded-[2rem] border border-border/70 bg-card p-6 shadow-card sm:p-8">
             <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <label className="text-sm font-medium text-muted-foreground">
+              <div className="flex items-center justify-between gap-4">
+                <label
+                  htmlFor="monthly-budget"
+                  className="text-sm font-medium text-muted-foreground"
+                >
                   Рекламный бюджет в месяц
                 </label>
-                <span className="text-lg font-semibold text-neon-blue">
+                <span className="font-display text-lg font-semibold text-leaf-700">
                   {formatCurrency(monthlyBudget)}
                 </span>
               </div>
               <input
                 type="range"
-                min={10000}
-                max={500000}
-                step={5000}
+                min={BUDGET_MIN}
+                max={BUDGET_MAX}
+                step={BUDGET_STEP}
                 value={monthlyBudget}
-                onChange={(e) => handleBudgetChange(Number(e.target.value))}
-                className="w-full h-2 bg-border rounded-lg appearance-none cursor-pointer accent-neon-blue"
+                onChange={(event) => setBudgetInput(event.target.value)}
+                aria-label="Рекламный бюджет в месяц"
+                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-lemon-100 accent-lemon-500"
               />
               <Input
-                type="number"
-                value={monthlyBudget}
-                onChange={(e) => handleBudgetChange(Number(e.target.value))}
-                className="bg-background"
-                min={10000}
-                max={1000000}
+                id="monthly-budget"
+                type="text"
+                inputMode="numeric"
+                value={budgetInput}
+                onChange={(event) =>
+                  setBudgetInput(sanitizeDigits(event.target.value))
+                }
+                onBlur={() => setBudgetInput(String(monthlyBudget))}
+                className="h-11 rounded-xl bg-background focus-visible:ring-lemon-400"
               />
-              {errors.monthlyBudget && (
-                <p className="text-red-500 text-sm">
-                  {errors.monthlyBudget.message}
-                </p>
-              )}
             </div>
 
             <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <label className="text-sm font-medium text-muted-foreground">
+              <div className="flex items-center justify-between gap-4">
+                <label
+                  htmlFor="average-check"
+                  className="text-sm font-medium text-muted-foreground"
+                >
                   Средний чек
                 </label>
-                <span className="text-lg font-semibold text-neon-purple">
+                <span className="font-display text-lg font-semibold text-leaf-700">
                   {formatCurrency(averageCheck)}
                 </span>
               </div>
               <input
                 type="range"
-                min={500}
-                max={50000}
-                step={500}
+                min={CHECK_MIN}
+                max={CHECK_MAX}
+                step={CHECK_STEP}
                 value={averageCheck}
-                onChange={(e) => handleCheckChange(Number(e.target.value))}
-                className="w-full h-2 bg-border rounded-lg appearance-none cursor-pointer accent-neon-purple"
+                onChange={(event) => setCheckInput(event.target.value)}
+                aria-label="Средний чек"
+                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-leaf-100 accent-leaf-500"
               />
               <Input
-                type="number"
-                value={averageCheck}
-                onChange={(e) => handleCheckChange(Number(e.target.value))}
-                className="bg-background"
-                min={500}
-                max={100000}
+                id="average-check"
+                type="text"
+                inputMode="numeric"
+                value={checkInput}
+                onChange={(event) =>
+                  setCheckInput(sanitizeDigits(event.target.value))
+                }
+                onBlur={() => setCheckInput(String(averageCheck))}
+                className="h-11 rounded-xl bg-background focus-visible:ring-leaf-400"
               />
-              {errors.averageCheck && (
-                <p className="text-red-500 text-sm">
-                  {errors.averageCheck.message}
-                </p>
-              )}
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-card to-card/50 border border-neon-blue/30 rounded-lg p-6 space-y-6">
-            <div className="text-center">
-              <p className="text-sm font-medium text-muted-foreground">
-                Прогнозируемая выручка
-              </p>
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={estimatedRevenue}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.4 }}
-                  className="text-5xl font-bold gradient-text mt-2"
-                >
-                  {formatCurrency(estimatedRevenue)}
-                </motion.p>
-              </AnimatePresence>
-            </div>
-
-            <div className="h-px bg-border" />
-
-            <div className="text-center">
-              <p className="text-sm font-medium text-muted-foreground">
-                Чистая прибыль
-              </p>
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={estimatedProfit}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.4 }}
-                  className="text-4xl font-bold text-neon-green mt-2"
-                >
-                  {formatCurrency(estimatedProfit)}
-                </motion.p>
-              </AnimatePresence>
-            </div>
-
-            <div className="h-px bg-border" />
-
-            <div className="grid grid-cols-2 gap-4 text-sm">
+          <div className="relative overflow-hidden rounded-[2rem] lemon-gradient-strong p-6 shadow-lemon-lg sm:p-8">
+            <Citrus className="absolute -right-6 -top-6 h-28 w-28 text-lemon-50/60" />
+            <div className="relative space-y-6">
               <div>
-                <p className="text-muted-foreground">ROI</p>
-                <p className="text-xl font-semibold text-white">
-                  {estimatedProfit > 0
-                    ? Math.round(
-                        (estimatedProfit / (monthlyBudget * 1.2)) * 100
-                      )
-                    : 0}
-                  %
+                <p className="flex items-center gap-2 text-sm font-medium text-foreground/70">
+                  <TrendingUp className="h-4 w-4" />
+                  Прогнозируемая выручка
+                </p>
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={results.revenue}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    className="mt-2 font-display text-4xl font-bold text-foreground md:text-5xl"
+                  >
+                    {formatCurrency(results.revenue)}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
+
+              <div className="h-px bg-foreground/15" />
+
+              <div>
+                <p className="text-sm font-medium text-foreground/70">
+                  Чистая прибыль
+                </p>
+                <p className="mt-2 font-display text-3xl font-bold text-leaf-800 md:text-4xl">
+                  {formatCurrency(results.profit)}
                 </p>
               </div>
-              <div>
-                <p className="text-muted-foreground">Окупаемость</p>
-                <p className="text-xl font-semibold text-white">
-                  {estimatedProfit > 0
-                    ? `${Math.ceil(
-                        (monthlyBudget * 1.2) / (estimatedProfit / 30)
-                      )} дней`
-                    : "∞"}
-                </p>
-              </div>
-            </div>
 
-            <Button
-              className="w-full bg-gradient-to-r from-neon-blue to-neon-purple text-white hover:opacity-90 cursor-pointer"
-              onClick={onConsultationClick}
-            >
-              Получить точный расчет
-            </Button>
+              <div className="h-px bg-foreground/15" />
+
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <p className="text-foreground/70">ROI</p>
+                  <p className="mt-1 text-xl font-semibold text-foreground">
+                    {results.roi}%
+                  </p>
+                </div>
+                <div>
+                  <p className="text-foreground/70">Окупаемость</p>
+                  <p className="mt-1 text-xl font-semibold text-foreground">
+                    {results.paybackDays
+                      ? `${results.paybackDays} дней`
+                      : "∞"}
+                  </p>
+                </div>
+              </div>
+
+              <Button
+                onClick={onConsultationClick}
+                className="h-12 w-full cursor-pointer rounded-full bg-foreground text-base font-semibold text-background hover:bg-foreground/90"
+              >
+                Получить точный расчет
+              </Button>
+            </div>
           </div>
+
         </div>
+
       </div>
     </section>
   );

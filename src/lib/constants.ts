@@ -1,13 +1,15 @@
 export const COMPANY_INFO = {
-  name: "PulseMarketing",
+  name: "Lemony Marketing",
   tagline: "Маркетинговое агентство полного цикла",
   phone: "+7 (495) 123-45-67",
-  email: "hello@pulsemarketing.ru",
+  phoneHref: "tel:+74951234567",
+  email: "hello@lemonymarketing.ru",
   address: "Москва, ул. Тверская, 1",
+  workingHours: "Пн–Пт: 9:00 – 19:00",
   social: {
-    telegram: "https://t.me/pulsemarketing",
-    vk: "https://vk.com/pulsemarketing",
-    youtube: "https://youtube.com/@pulsemarketing",
+    telegram: "https://t.me/lemonymarketing",
+    vk: "https://vk.com/lemonymarketing",
+    youtube: "https://youtube.com/@lemonymarketing",
   },
 } as const;
 
@@ -70,37 +72,4 @@ export const SERVICES = [
   },
 ] as const;
 
-export const CASE_STUDIES = [
-  {
-    id: "ecommerce-major",
-    title: "Увеличение продаж интернет-магазина",
-    client: "TechStore",
-    category: "SEO",
-    results: {
-      traffic: "+250%",
-      leads: "+180%",
-      roi: "320%",
-    },
-    metrics: [
-      { label: "Органический трафик", value: 250, unit: "%" },
-      { label: "Конверсия", value: 3.5, unit: "%" },
-      { label: "Выручка", value: 15, unit: "млн ₽" },
-    ],
-  },
-  {
-    id: "saas-growth",
-    title: "Масштабирование SaaS продукта",
-    client: "CloudCRM",
-    category: "Контекст",
-    results: {
-      traffic: "+150%",
-      leads: "+220%",
-      roi: "280%",
-    },
-    metrics: [
-      { label: "CPL", value: 350, unit: "₽" },
-      { label: "Лиды", value: 1200, unit: "/мес" },
-      { label: "LTV", value: 45000, unit: "₽" },
-    ],
-  },
-] as const;
+export type ServiceIconName = (typeof SERVICES)[number]["icon"];

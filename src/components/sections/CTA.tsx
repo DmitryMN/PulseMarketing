@@ -1,61 +1,70 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { ArrowRight, PhoneCall } from "lucide-react";
+
+import { LemonPattern } from "@/components/shared/LemonPattern";
+import { LemonSlice } from "@/components/shared/LemonSlice";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface CTAProps {
   onConsultationClick: () => void;
 }
 
 export function CTA({ onConsultationClick }: CTAProps) {
-  const scrollToContact = () => {
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <section className="py-20 gradient-bg relative overflow-hidden">
-      <div className="absolute top-0 left-1/4 w-64 h-64 bg-neon-blue/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-neon-purple/10 rounded-full blur-3xl" />
-      
-      <div className="container relative z-10 mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Готовы увеличить продажи?
-          </h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            Получите бесплатную консультацию и план продвижения для вашего бизнеса
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg"
-              onClick={onConsultationClick}
-              className="bg-gradient-to-r from-neon-blue to-neon-purple text-white hover:opacity-90 text-lg px-12 py-6 cursor-pointer"
-            >
-              <PhoneCall className="mr-2 h-5 w-5" />
-              Получить консультацию
-            </Button>
-            <Button 
-              size="lg"
-              variant="outline"
-              onClick={() => window.location.href = "/cases"}
-              className="border-white/20 text-white hover:bg-white/10 text-lg px-12 py-6 cursor-pointer"
-            >
-              Смотреть кейсы
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </div>
-        </motion.div>
+    <section className="relative overflow-hidden py-20">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-[2.5rem] lemon-gradient-strong px-6 py-16 text-center shadow-lemon-lg sm:px-12">
+          <LemonPattern
+            patternId="cta-lemon-pattern"
+            className="pointer-events-none absolute inset-0 text-leaf-700 opacity-25"
+          />
+          <LemonSlice className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rotate-12 opacity-80" />
+          <LemonSlice
+            variant="half"
+            className="pointer-events-none absolute -bottom-10 -right-8 h-44 w-44 -rotate-12 opacity-70"
+          />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="relative z-10 mx-auto max-w-3xl"
+          >
+            <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              Готовы выжать максимум из маркетинга?
+            </h2>
+            <p className="mt-4 text-balance text-lg text-foreground/80">
+              Получите бесплатную консультацию и план продвижения для вашего
+              бизнеса
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+              <Button
+                size="lg"
+                onClick={onConsultationClick}
+                className="h-12 cursor-pointer rounded-full bg-foreground px-8 text-base font-semibold text-background hover:bg-foreground/90"
+              >
+                <PhoneCall className="mr-2 h-5 w-5" />
+                Получить консультацию
+              </Button>
+              <Link
+                href="/cases"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-12 rounded-full border-foreground/30 bg-transparent px-8 text-base font-semibold text-foreground hover:bg-foreground/10 hover:text-foreground"
+                )}
+              >
+                Смотреть кейсы
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

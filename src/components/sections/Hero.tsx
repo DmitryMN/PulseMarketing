@@ -1,88 +1,106 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Play, Sparkles, TrendingUp, Award } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Citrus,
+  Play,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
+
+import { LemonSlice } from "@/components/shared/LemonSlice";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface HeroProps {
   onConsultationClick: () => void;
 }
 
-export function Hero({ onConsultationClick }: HeroProps) {
-  const scrollToContact = () => {
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+const HIGHLIGHTS = [
+  { icon: TrendingUp, label: "ROI от 300%", className: "text-leaf-600" },
+  { icon: Award, label: "Гарантия результата", className: "text-lemon-600" },
+  { icon: Sparkles, label: "7 лет опыта", className: "text-zest-500" },
+];
 
+export function Hero({ onConsultationClick }: HeroProps) {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Фоновые эффекты */}
-      <div className="absolute inset-0 gradient-bg" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-blue/20 rounded-full blur-3xl animate-pulse-glow" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-purple/20 rounded-full blur-3xl animate-pulse-glow" />
-      <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-neon-pink/10 rounded-full blur-3xl" />
-      
-      <div className="container relative z-10 mx-auto px-4 py-32">
-        <div className="text-center max-w-4xl mx-auto">
+    <section className="relative flex min-h-[88vh] items-center justify-center overflow-hidden">
+      {/* Фон */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-24 -top-24 h-96 w-96 animate-lemon-pulse rounded-full bg-lemon-200/70 blur-3xl" />
+        <div className="absolute -right-20 top-1/3 h-[28rem] w-[28rem] animate-lemon-pulse rounded-full bg-leaf-200/60 blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-zest-200/50 blur-3xl" />
+        <div className="citrus-dots absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      </div>
+
+      {/* Парящие дольки лимона */}
+      <LemonSlice className="absolute right-[6%] top-24 hidden h-28 w-28 animate-float opacity-90 lg:block" />
+      <LemonSlice
+        variant="half"
+        className="absolute bottom-24 left-[5%] hidden h-20 w-20 animate-float-slow opacity-80 lg:block"
+      />
+      <LemonSlice className="absolute left-[16%] top-40 hidden h-12 w-12 animate-float-slow opacity-70 xl:block" />
+
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-28 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-flex items-center px-4 py-2 rounded-full bg-neon-blue/10 text-neon-blue text-sm font-medium mb-6 border border-neon-blue/20">
-              <Sparkles className="w-4 h-4 mr-2" />
-              Маркетинговое агентство №1 в России
+            <span className="inline-flex items-center gap-2 rounded-full border border-leaf-200 bg-leaf-50 px-4 py-1.5 text-sm font-medium text-leaf-700">
+              <Citrus className="h-4 w-4 text-lemon-500" />
+              Свежий подход к маркетингу
             </span>
           </motion.div>
-          
-          <motion.h1 
+
+          <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6"
+            className="mt-6 text-balance text-4xl font-bold tracking-tight text-foreground md:text-6xl lg:text-7xl"
           >
-            Превращаем трафик в{" "}
-            <span className="gradient-text neon-text">
-              прибыль
-            </span>
+            Превращаем трафик в <span className="lemon-text">прибыль</span>
           </motion.h1>
-          
-          <motion.p 
+
+          <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto"
+            className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground md:text-xl"
           >
-            Комплексный интернет-маркетинг для бизнеса. Гарантируем рост продаж
-            или вернем деньги.
+            Комплексный интернет-маркетинг для бизнеса. Выжимаем максимум из
+            вашего бюджета и гарантируем рост продаж — или вернём деньги.
           </motion.p>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+            className="mt-10 flex flex-col justify-center gap-4 sm:flex-row"
           >
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               onClick={onConsultationClick}
-              className="bg-neon-blue text-background hover:bg-neon-blue/90 text-lg px-8 py-6 cursor-pointer"
+              className="h-12 cursor-pointer rounded-full bg-lemon-400 px-8 text-base font-semibold text-primary-foreground shadow-lemon hover:bg-lemon-300"
             >
               Получить консультацию
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              onClick={() => window.location.href = "/cases"}
-              className="border-neon-purple text-neon-purple hover:bg-neon-purple/10 text-lg px-8 py-6 cursor-pointer"
+            <Link
+              href="/cases"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "h-12 rounded-full border-leaf-300 bg-transparent px-8 text-base font-semibold text-leaf-700 hover:bg-leaf-50 hover:text-leaf-800"
+              )}
             >
               <Play className="mr-2 h-5 w-5" />
               Смотреть кейсы
-            </Button>
+            </Link>
           </motion.div>
 
           {/* Мини-преимущества */}
@@ -90,20 +108,17 @@ export function Hero({ onConsultationClick }: HeroProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-2xl mx-auto"
+            className="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3"
           >
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <TrendingUp className="w-5 h-5 text-neon-green" />
-              <span>ROI от 300%</span>
-            </div>
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Award className="w-5 h-5 text-neon-blue" />
-              <span>Гарантия результата</span>
-            </div>
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Sparkles className="w-5 h-5 text-neon-purple" />
-              <span>7 лет опыта</span>
-            </div>
+            {HIGHLIGHTS.map((item) => (
+              <div
+                key={item.label}
+                className="flex items-center justify-center gap-2 rounded-2xl border border-border/70 bg-card/80 px-4 py-3 text-sm font-medium text-foreground shadow-card backdrop-blur"
+              >
+                <item.icon className={cn("h-5 w-5 shrink-0", item.className)} />
+                {item.label}
+              </div>
+            ))}
           </motion.div>
         </div>
       </div>

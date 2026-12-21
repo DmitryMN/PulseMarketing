@@ -55,18 +55,3 @@ export const fadeUpVariants: Variants = {
     },
   },
 };
-
-export const scaleVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    scale: 0.8,
-  },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: [0.21, 0.47, 0.32, 0.98],
-    },
-  },
-};

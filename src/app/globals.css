@@ -4,237 +4,275 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ------------------------------------------------------------------
+   Lemony Marketing — дизайн-система «Свежий цитрус»
+   ------------------------------------------------------------------ */
+
+@theme {
+  /* Лимонная шкала */
+  --color-lemon-50: #fffdf2;
+  --color-lemon-100: #fff8d6;
+  --color-lemon-200: #ffefad;
+  --color-lemon-300: #ffe476;
+  --color-lemon-400: #ffd60a;
+  --color-lemon-500: #f2c200;
+  --color-lemon-600: #d4a017;
+  --color-lemon-700: #a97b0a;
+  --color-lemon-800: #7c5a08;
+  --color-lemon-900: #513a05;
+
+  /* Шкала «лист» (зелёный) */
+  --color-leaf-50: #f2faee;
+  --color-leaf-100: #e0f3d7;
+  --color-leaf-200: #c2e7b0;
+  --color-leaf-300: #97d37c;
+  --color-leaf-400: #6bbf59;
+  --color-leaf-500: #4e9f3d;
+  --color-leaf-600: #3b7f2e;
+  --color-leaf-700: #2c5f22;
+  --color-leaf-800: #1f4418;
+  --color-leaf-900: #142c0f;
+
+  /* Шкала «цедра» (оранжевый) */
+  --color-zest-100: #fff0d6;
+  --color-zest-200: #ffdfab;
+  --color-zest-300: #ffc66e;
+  --color-zest-400: #ffab3d;
+  --color-zest-500: #ff9f1c;
+  --color-zest-600: #e07c00;
+  --color-zest-700: #b85f00;
+
+  /* Тени */
+  --shadow-lemon: 0 18px 45px -18px rgb(244 196 48 / 0.55);
+  --shadow-lemon-lg: 0 30px 70px -25px rgb(244 196 48 / 0.6);
+  --shadow-card: 0 10px 30px -18px rgb(34 39 28 / 0.16);
+
+  /* Анимации */
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-lemon-pulse: lemon-pulse 5s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 24s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-18px) rotate(4deg);
+    }
+  }
+
+  @keyframes lemon-pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.85;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-manrope), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-heading: var(--font-unbounded), var(--font-manrope), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.5);
 }
 
 :root {
-/* Базовые цвета */
-  --background: oklch(0.145 0.02 250); /* Темный сине-черный */
-  --foreground: oklch(0.985 0.01 250); /* Почти белый */
-  
-  /* Карточки и попапы */
-  --card: oklch(0.18 0.02 250);
-  --card-foreground: oklch(0.985 0.01 250);
-  --popover: oklch(0.16 0.02 250);
-  --popover-foreground: oklch(0.985 0.01 250);
-  
-  /* Неоновый голубой #00F5FF */
-  --primary: oklch(0.75 0.15 200);
-  --primary-foreground: oklch(0.15 0.02 250);
-  
-  /* Неоновый фиолетовый #BF00FF */
-  --secondary: oklch(0.55 0.25 300);
-  --secondary-foreground: oklch(0.985 0.01 250);
-  
-  /* Неоновый розовый #FF0080 */
-  --accent: oklch(0.6 0.25 350);
-  --accent-foreground: oklch(0.985 0.01 250);
-  
-  /* Нейтральные */
-  --muted: oklch(0.25 0.02 250);
-  --muted-foreground: oklch(0.7 0.02 250);
-  
-  /* Ошибки */
-  --destructive: oklch(0.5 0.2 25);
-  --destructive-foreground: oklch(0.985 0.01 250);
-  
-  /* Границы и поля */
-  --border: oklch(0.25 0.02 250);
-  --input: oklch(0.25 0.02 250);
-  --ring: oklch(0.75 0.15 200);
-  
-  /* Скругления */
-  --radius: 0.75rem;
-  /* Дополнительные неоновые цвета в RGB формате */
-  --neon-blue: #00F5FF;
-  --neon-purple: #BF00FF;
-  --neon-pink: #FF0080;
-  --neon-green: #00FF87;
-  --neon-yellow: #FFFF00;
-  --neon-orange: #FF6B00;
-}
+  --background: #fffdf5;
+  --foreground: #22271c;
 
-.dark {
-  /* Тёмная тема (основная для PulseMarketing) */
-  --background: oklch(0.145 0.02 250);
-  --foreground: oklch(0.985 0.01 250);
-  --card: oklch(0.18 0.02 250);
-  --card-foreground: oklch(0.985 0.01 250);
-  --popover: oklch(0.16 0.02 250);
-  --popover-foreground: oklch(0.985 0.01 250);
-  --primary: oklch(0.75 0.15 200);
-  --primary-foreground: oklch(0.15 0.02 250);
-  --secondary: oklch(0.55 0.25 300);
-  --secondary-foreground: oklch(0.985 0.01 250);
-  --accent: oklch(0.6 0.25 350);
-  --accent-foreground: oklch(0.985 0.01 250);
-  --muted: oklch(0.25 0.02 250);
-  --muted-foreground: oklch(0.7 0.02 250);
-  --destructive: oklch(0.5 0.2 25);
-  --destructive-foreground: oklch(0.985 0.01 250);
-  --border: oklch(0.25 0.02 250);
-  --input: oklch(0.25 0.02 250);
-  --ring: oklch(0.75 0.15 200);
+  --card: #ffffff;
+  --card-foreground: #22271c;
+  --popover: #ffffff;
+  --popover-foreground: #22271c;
+
+  /* Лимон — основной акцент */
+  --primary: #ffd60a;
+  --primary-foreground: #2b2a12;
+
+  /* Лист — вторичный акцент */
+  --secondary: #4e9f3d;
+  --secondary-foreground: #ffffff;
+
+  /* Цедра — третичный акцент */
+  --accent: #ff9f1c;
+  --accent-foreground: #2b2a12;
+
+  --muted: #f6f1dd;
+  --muted-foreground: #6b705c;
+
+  --destructive: #d64545;
+  --destructive-foreground: #ffffff;
+
+  --border: #e8e0c2;
+  --input: #e0d6b4;
+  --ring: #f2c200;
+
+  --radius: 0.9rem;
+
+  --chart-1: #ffd60a;
+  --chart-2: #4e9f3d;
+  --chart-3: #ff9f1c;
+  --chart-4: #6bbf59;
+  --chart-5: #f2c200;
+
+  --sidebar: #fffdf5;
+  --sidebar-foreground: #22271c;
+  --sidebar-primary: #ffd60a;
+  --sidebar-primary-foreground: #2b2a12;
+  --sidebar-accent: #f6f1dd;
+  --sidebar-accent-foreground: #22271c;
+  --sidebar-border: #e8e0c2;
+  --sidebar-ring: #f2c200;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply scroll-smooth font-sans;
+  }
   body {
     @apply bg-background text-foreground;
   }
-  html {
-    @apply font-sans;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-display;
+  }
+  ::selection {
+    background-color: #ffe476;
+    color: #22271c;
   }
 }
 
 @layer utilities {
-  /* Неоновый текст */
-  .neon-text {
-    text-shadow: 
-      0 0 10px rgba(0, 245, 255, 0.5),
-      0 0 20px rgba(0, 245, 255, 0.3),
-      0 0 30px rgba(0, 245, 255, 0.2);
+  /* Градиентный «лимонный» текст */
+  .lemon-text {
+    background-image: linear-gradient(
+      100deg,
+      #c9930a 0%,
+      #f2b705 35%,
+      #ff8a00 70%,
+      #e07c00 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
   }
 
-  .neon-text-purple {
-    text-shadow: 
-      0 0 10px rgba(191, 0, 255, 0.5),
-      0 0 20px rgba(191, 0, 255, 0.3),
-      0 0 30px rgba(191, 0, 255, 0.2);
-  }
-
-  .neon-text-pink {
-    text-shadow: 
-      0 0 10px rgba(255, 0, 128, 0.5),
-      0 0 20px rgba(255, 0, 128, 0.3),
-      0 0 30px rgba(255, 0, 128, 0.2);
-  }
-
-  /* Неоновые границы */
-  .neon-border {
-    box-shadow: 
-      0 0 15px rgba(0, 245, 255, 0.2),
-      inset 0 0 15px rgba(0, 245, 255, 0.1);
-    border-color: rgba(0, 245, 255, 0.3);
-  }
-
-  .neon-border-purple {
-    box-shadow: 
-      0 0 15px rgba(191, 0, 255, 0.2),
-      inset 0 0 15px rgba(191, 0, 255, 0.1);
-    border-color: rgba(191, 0, 255, 0.3);
-  }
-
-  /* Градиентный фон */
-  .gradient-bg {
-    background: linear-gradient(
+  /* Мягкий лимонный фон */
+  .lemon-gradient {
+    background-image: linear-gradient(
       135deg,
-      rgba(0, 245, 255, 0.1) 0%,
-      rgba(191, 0, 255, 0.1) 50%,
-      rgba(255, 0, 128, 0.1) 100%
+      #fff3bf 0%,
+      #ffe14d 45%,
+      #ffd60a 100%
     );
   }
 
-  /* Градиентный текст */
-  .gradient-text {
-    background: linear-gradient(
-      to right,
-      #00F5FF,
-      #BF00FF,
-      #FF0080
+  /* Насыщенный лимонный блок */
+  .lemon-gradient-strong {
+    background-image: linear-gradient(
+      135deg,
+      #ffe476 0%,
+      #ffd60a 50%,
+      #ffab3d 100%
     );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
   }
 
-  /* Анимированный градиент */
-  .gradient-text-animated {
-    background: linear-gradient(
-      270deg,
-      #00F5FF,
-      #BF00FF,
-      #FF0080,
-      #00F5FF
+  /* Зелёный «листовой» градиент */
+  .leaf-gradient {
+    background-image: linear-gradient(
+      135deg,
+      #e0f3d7 0%,
+      #97d37c 55%,
+      #4e9f3d 100%
     );
-    background-size: 300% 300%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    animation: gradient-shift 6s ease infinite;
   }
 
-  /* Свечение */
-  .glow {
-    box-shadow: 0 0 40px rgba(0, 245, 255, 0.15);
+  /* Точки-«семечки» для фона секций */
+  .citrus-dots {
+    background-image: radial-gradient(
+      rgb(242 194 0 / 0.35) 1.5px,
+      transparent 1.6px
+    );
+    background-size: 22px 22px;
   }
 
-  .glow-strong {
-    box-shadow: 0 0 80px rgba(0, 245, 255, 0.25);
+  .glow-lemon {
+    box-shadow: 0 20px 60px -20px rgb(244 196 48 / 0.55);
   }
 }
 
-/* Анимации */
-@keyframes gradient-shift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-lemon-pulse,
+  .animate-spin-slow {
+    animation: none;
   }
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
 
